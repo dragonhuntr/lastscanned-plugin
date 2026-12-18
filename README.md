@@ -1,6 +1,6 @@
 # lastscanned plugin
 
-Track parcels and ocean containers across 549 carriers, and compare USPS, UPS, and FedEx rate quotes, from any agent that supports Agent Plugins v1. The plugin connects to the lastscanned MCP server at `https://mcp.lastscanned.com/mcp` and adds a skill that teaches the agent how to use it.
+Track parcels and ocean containers across 1,087 carriers, compare USPS, UPS, and FedEx rate quotes, and validate US addresses from any agent that supports Agent Plugins v1. The plugin connects to the lastscanned MCP server at `https://mcp.lastscanned.com/mcp` and adds a skill that teaches the agent how to use it.
 
 The package has no local program, no dependencies, and no credentials.
 
@@ -21,6 +21,8 @@ The package has no local program, no dependencies, and no credentials.
 | `track_package` | Status, estimated delivery, and scan history for one number |
 | `track_packages` | Up to 100 numbers at once, at most 35 per carrier |
 | `get_rates` | USPS, UPS, and FedEx quotes between US ZIP codes. Quotes only, with no label purchase |
+| `validate_address` | Standardize and validate a single US address to USPS Pub 28 (requires sign-in or `lsk_pack_` key) |
+| `validate_addresses` | Batch validate up to 50 US addresses (requires sign-in or `lsk_pack_` key) |
 | `list_carriers` | Carrier ids. Free, with no sign-in needed |
 
 Container numbers work in the tracking tools for Maersk (including Hamburg Süd), MSC, COSCO, Evergreen, ONE, and Yang Ming. Leased containers, such as `TGHU` and `TCNU` prefixes, need an explicit `carrier`.
@@ -44,7 +46,7 @@ For more, sign in with OAuth or use an API key from [app.lastscanned.com/keys](h
 
 Agent Plugins v1 sends `mcp.json` headers literally, so keys do not go in that file. Hermes users can follow [`documentation/NATIVE-SETUP.md`](documentation/NATIVE-SETUP.md).
 
-All four tools set `readOnlyHint: true`. In Hermes, that skips the approval prompt even for an `untrusted` server, and the plugin sets no spend limit. If you need a cap, rely on your lastscanned plan.
+The tracking and rate tools set `readOnlyHint: true`. In Hermes, that skips the approval prompt even for an `untrusted` server, and the plugin sets no spend limit. If you need a cap, rely on your lastscanned plan.
 
 ## Privacy
 

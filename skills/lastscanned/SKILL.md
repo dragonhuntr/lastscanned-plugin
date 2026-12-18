@@ -1,6 +1,6 @@
 ---
 name: lastscanned
-description: Track parcels and ocean containers across 549 carriers, list carrier ids, and compare USPS, UPS, and FedEx rate quotes between US ZIP codes. Use when the user asks where a shipment is, wants to track a tracking or container number, or wants to price a parcel. Quotes buy nothing.
+description: Track parcels and ocean containers across 1,087 carriers, list carrier ids, compare USPS, UPS, and FedEx rate quotes between US ZIP codes, and validate US addresses. Use when the user asks where a shipment is, wants to track a tracking or container number, wants to price a parcel, or wants to standardize a US address. Quotes buy nothing.
 compatibility: Needs a client that can connect to the remote MCP server at https://mcp.lastscanned.com/mcp. This package ships no local program.
 metadata:
   package-version: "0.1.0"
@@ -37,6 +37,14 @@ USPS, UPS, and FedEx price quotes for one parcel between two US ZIP codes, cheap
 - Optional: `weight_unit` (`lb`, `oz`, `kg`, `g`; default `lb`), `residential` (boolean), `length`, `width`, `height` (give all three together), `dimension_unit` (`in` or `cm`; default `in`), `carriers` (array of carrier ids), `from_country` and `to_country` (two letters; default `US`).
 
 Other countries are accepted but currently return `no_quotes`, so do not promise a quote outside the United States.
+
+### validate_address
+
+Standardize and validate one US address to USPS Pub 28 (requires sign-in or an `lsk_pack_` credit key).
+
+### validate_addresses
+
+Batch validate up to 50 US addresses in one call (requires sign-in or an `lsk_pack_` credit key).
 
 ### list_carriers
 

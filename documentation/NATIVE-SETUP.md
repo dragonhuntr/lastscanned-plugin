@@ -31,6 +31,6 @@ OAuth tokens work on the MCP server only. The REST API takes API keys.
 
 ## Approvals and spend
 
-All four tools set `readOnlyHint: true`, so Hermes skips its approval prompt for them even with `trust: untrusted`. A `spend_limit` of `0` and a missing limit both mean unlimited, so `0` won't block spending.
+The tracking and rate tools set `readOnlyHint: true`, so Hermes skips its approval prompt for them even with `trust: untrusted`. A `spend_limit` of `0` and a missing limit both mean unlimited, so `0` won't block spending.
 
 Tracking and quotes count toward your lastscanned plan or credits. `list_carriers` is free.
